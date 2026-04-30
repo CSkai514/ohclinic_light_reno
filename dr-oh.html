@@ -1,247 +1,692 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OH Clinic - Dr. Oh</title>
- <link rel="stylesheet" href="./style.css">
-  <script src="./main.js" defer></script>
-  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-</head>
-<body class="bg-background text-on-background font-sans antialiased selection:bg-secondary-fixed selection:text-on-secondary-fixed overflow-x-hidden">
-  
-  <nav class="fixed top-0 w-full z-50 bg-[#fcfaed]/90 backdrop-blur-md border-b border-[#e5e3d6] shadow-sm">
-    <div class="flex justify-between items-center h-20 px-6 lg:px-16 max-w-[1440px] mx-auto">
-      <a class="text-2xl font-serif font-medium tracking-tighter text-primary" href="/">OH CLINIC</a>
-      
-      <div class="hidden lg:flex items-center gap-8">
-        <a class="font-serif text-[16px] font-bold tracking-widest uppercase text-stone-600 hover:text-primary active:opacity-70 transition-all duration-500 ease-out" href="index.html">Home</a>
-        <a class="font-serif text-[16px] font-bold tracking-widest uppercase text-stone-600 hover:text-primary active:opacity-70 transition-all duration-500 ease-out" href="#">About Clinic</a>
-        <a class="font-serif text-[16px] font-bold tracking-widest uppercase text-primary border-b border-primary pb-1 active:opacity-70 transition-all duration-500 ease-out hover:text-primary" href="dr-oh.html">Dr Oh</a>
-        
-        <div class="relative group">
-          <a class="font-serif text-[16px] font-bold tracking-widest uppercase text-stone-600 hover:text-primary active:opacity-70 transition-all duration-500 ease-out flex items-center gap-1 py-4" href="#">
-            Treatment
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
-          </a>
-          <div class="absolute top-14 left-0 w-64 bg-[#fcf8f2] border border-[#e5e3d6] shadow-lg hidden group-hover:block transition-all z-50 pt-2 pb-2">
-            <a href="#" class="block px-8 py-4 font-serif text-[13px] tracking-widest uppercase text-[#002912] hover:bg-[#f3ead9] transition-colors">MEDICAL FACIAL</a>
-            <a href="#" class="block px-8 py-4 font-serif text-[13px] tracking-widest uppercase text-[#002912] hover:bg-[#f3ead9] transition-colors">PIGMENTATION / MELASMA</a>
-            <a href="#" class="block px-8 py-4 font-serif text-[13px] tracking-widest uppercase text-[#002912] hover:bg-[#f3ead9] transition-colors">COLLAGEN STIMULATOR</a>
-            <a href="#" class="block px-8 py-4 font-serif text-[13px] tracking-widest uppercase text-[#002912] hover:bg-[#f3ead9] transition-colors">ACNE / SCARS</a>
-            <a href="#" class="block px-8 py-4 font-serif text-[13px] tracking-widest uppercase text-[#002912] hover:bg-[#f3ead9] transition-colors">FACE LIFTING</a>
-            <a href="#" class="block px-8 py-4 font-serif text-[13px] tracking-widest uppercase text-[#002912] hover:bg-[#f3ead9] transition-colors">SLIMMING</a>
-            <a href="#" class="block px-8 py-4 font-serif text-[13px] tracking-widest uppercase text-[#002912] hover:bg-[#f3ead9] transition-colors">HAIR LOSS</a>
-            <a href="#" class="block px-8 py-4 font-serif text-[13px] tracking-widest uppercase text-[#002912] hover:bg-[#f3ead9] transition-colors">FILLER</a>
-            <a href="#" class="block px-8 py-4 font-serif text-[13px] tracking-widest uppercase text-[#002912] hover:bg-[#f3ead9] transition-colors">BTA</a>
-          </div>
-        </div>
-        
-        <a class="font-serif text-[16px] font-bold tracking-widest uppercase text-stone-600 hover:text-primary active:opacity-70 transition-all duration-500 ease-out" href="#">Contact Us</a>
-        <a class="bg-[#9e765f] text-white px-6 py-2.5 text-[14px] font-bold rounded hover:bg-opacity-90 active:opacity-80 transition-all duration-500 ease-out uppercase tracking-wider whitespace-nowrap" href="#">Make an Appointment</a>
-      </div>
-      
-      <button id="mobile-menu-btn" class="lg:hidden text-primary p-2">
-        <span class="material-icons">menu</span>
-      </button>
-    </div>
-    
-    <div id="mobile-nav" class="hidden lg:hidden bg-[#fcfaed] border-b border-[#e5e3d6] absolute w-full z-40">
-      <div class="flex flex-col px-6 py-4 space-y-4">
-        <a class="font-serif text-[16px] font-bold uppercase text-stone-600 pl-2" href="index.html">Home</a>
-        <a class="font-serif text-[16px] font-bold uppercase text-stone-600 pl-2" href="#">About Clinic</a>
-        <a class="font-serif text-[16px] font-bold uppercase text-primary border-l-2 border-primary pl-2" href="dr-oh.html">Dr Oh</a>
-        <div>
-          <button id="mobile-treatment-btn" class="font-serif text-[16px] font-bold uppercase text-stone-600 pl-2 w-full text-left flex justify-between items-center transition-colors">
-            Treatment
-            <span class="material-icons text-lg transition-transform duration-200" id="mobile-treatment-icon">expand_more</span>
-          </button>
-          <div id="mobile-treatment-menu" class="hidden flex-col pl-6 mt-3 space-y-3 border-l border-[#e5e3d6] ml-2">
-            <a href="#" class="font-sans text-[15px] text-stone-500 hover:text-primary">Medical Facial</a>
-            <a href="#" class="font-sans text-[15px] text-stone-500 hover:text-primary">Pigmentation / Melasma</a>
-            <a href="#" class="font-sans text-[15px] text-stone-500 hover:text-primary">Collagen Stimulator</a>
-            <a href="#" class="font-sans text-[15px] text-stone-500 hover:text-primary">Acne / Scars</a>
-            <a href="#" class="font-sans text-[15px] text-stone-500 hover:text-primary">Face Lifting</a>
-            <a href="#" class="font-sans text-sm text-stone-500 hover:text-primary">Slimming</a>
-            <a href="#" class="font-sans text-sm text-stone-500 hover:text-primary">Hair Loss</a>
-            <a href="#" class="font-sans text-sm text-stone-500 hover:text-primary">Filler</a>
-            <a href="#" class="font-sans text-sm text-stone-500 hover:text-primary">BTA</a>
-          </div>
-        </div>
-        <a class="font-serif text-[16px] font-bold uppercase text-stone-600 pl-2" href="#">Contact Us</a>
-        <a class="bg-[#9e765f] text-white px-6 py-3 text-[14px] font-bold rounded text-center uppercase mt-2" href="#">Make an Appointment</a>
-      </div>
-    </div>
-  </nav>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OH Clinic - Dr. Oh</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./main.js" defer></script>
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet"
+    />
+  </head>
+  <body
+    class="bg-background text-on-background font-sans antialiased selection:bg-secondary-fixed selection:text-on-secondary-fixed overflow-x-hidden"
+  >
+    <nav
+      class="fixed top-0 w-full z-50 bg-[#fcfaed]/90 backdrop-blur-md border-b border-[#e5e3d6] shadow-sm"
+    >
+      <div
+        class="flex justify-between items-center h-20 px-6 lg:px-16 max-w-[1440px] mx-auto"
+      >
+        <a
+          class="text-2xl font-serif font-medium tracking-tighter text-primary"
+          href="/"
+          >OH CLINIC</a
+        >
 
-  <main class="pt-20">
-    <section class="relative min-h-[80vh] flex items-center pt-20 overflow-hidden bg-[#f6f4e7] fade-up">
-      <div class="max-w-[1440px] mx-auto px-6 lg:px-16 grid grid-cols-1 md:grid-cols-12 gap-12 items-center w-full">
-        <div class="md:col-span-6 z-10 py-16 order-2 md:order-1">
-          <span class="font-sans text-xs md:text-sm font-semibold text-[#665d4f] uppercase tracking-[0.2em] mb-6 block">The Face of OH CLINIC</span>
-          <h1 class="font-serif text-4xl md:text-5xl text-primary mb-6 md:mb-8 leading-[1.1]">Dr. Oh Soon Keon</h1>
-          <p class="font-serif text-xl md:text-2xl text-[#665d4f] mb-8">Aesthetic Visionary and Educator</p>
-          <div class="space-y-6 mb-10 max-w-lg">
-            <div class="flex items-start gap-4">
-              <span class="material-icons text-[#9e765f] mt-1 shrink-0">verified</span>
-              <p class="text-[#4e4638] font-sans text-[15px] leading-relaxed"><strong>Established Medical Background:</strong> Graduated in 2014 with MBBS from CUCMS. Earned certifications from AAAM in 2021 and obtained the Letter of Credentialing and Privileging (LCP) in 2023.</p>
-            </div>
-            <div class="flex items-start gap-4">
-              <span class="material-icons text-[#9e765f] mt-1 shrink-0">brush</span>
-              <p class="text-[#4e4638] font-sans text-[15px] leading-relaxed"><strong>Visionary Aesthetic Physician:</strong> Celebrated for his mastery in advanced injectable techniques, bringing a blend of artistry and precision to each patient’s unique beauty journey.</p>
-            </div>
-            <div class="flex items-start gap-4">
-              <span class="material-icons text-[#9e765f] mt-1 shrink-0">school</span>
-              <p class="text-[#4e4638] font-sans text-[15px] leading-relaxed"><strong>Certified Trainer & Expert:</strong> A Trainer for Teoxane certified by Parvus, sharing his expertise with fellow practitioners and attending renowned conferences worldwide.</p>
+        <div class="hidden lg:flex items-center gap-8">
+          <a
+            class="font-serif text-[16px] font-bold tracking-widest uppercase text-stone-600 hover:text-primary active:opacity-70 transition-all duration-500 ease-out"
+            href="index.html"
+            >Home</a
+          >
+          <a
+            class="font-serif text-[16px] font-bold tracking-widest uppercase text-stone-600 hover:text-primary active:opacity-70 transition-all duration-500 ease-out"
+            href="#"
+            >About Clinic</a
+          >
+          <a
+            class="font-serif text-[16px] font-bold tracking-widest uppercase text-primary border-b border-primary pb-1 active:opacity-70 transition-all duration-500 ease-out hover:text-primary"
+            href="dr-oh.html"
+            >Dr Oh</a
+          >
+
+          <div class="relative group">
+            <a
+              class="font-serif text-[16px] font-bold tracking-widest uppercase text-stone-600 hover:text-primary active:opacity-70 transition-all duration-500 ease-out flex items-center gap-1 py-4"
+              href="treatments.html"
+            >
+              Treatment
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M19 9l-7 7-7-7"
+                ></path>
+              </svg>
+            </a>
+            <div
+              class="absolute top-14 left-0 w-64 bg-[#fcf8f2] border border-[#e5e3d6] shadow-lg hidden group-hover:block transition-all z-50 pt-2 pb-2"
+            >
+              <a
+                href="#"
+                class="block px-8 py-4 font-serif text-[13px] tracking-widest uppercase text-[#002912] hover:bg-[#f3ead9] transition-colors"
+                >MEDICAL FACIAL</a
+              >
+              <a
+                href="#"
+                class="block px-8 py-4 font-serif text-[13px] tracking-widest uppercase text-[#002912] hover:bg-[#f3ead9] transition-colors"
+                >PIGMENTATION / MELASMA</a
+              >
+              <a
+                href="#"
+                class="block px-8 py-4 font-serif text-[13px] tracking-widest uppercase text-[#002912] hover:bg-[#f3ead9] transition-colors"
+                >COLLAGEN STIMULATOR</a
+              >
+              <a
+                href="#"
+                class="block px-8 py-4 font-serif text-[13px] tracking-widest uppercase text-[#002912] hover:bg-[#f3ead9] transition-colors"
+                >ACNE / SCARS</a
+              >
+              <a
+                href="#"
+                class="block px-8 py-4 font-serif text-[13px] tracking-widest uppercase text-[#002912] hover:bg-[#f3ead9] transition-colors"
+                >FACE LIFTING</a
+              >
+              <a
+                href="#"
+                class="block px-8 py-4 font-serif text-[13px] tracking-widest uppercase text-[#002912] hover:bg-[#f3ead9] transition-colors"
+                >SLIMMING</a
+              >
+              <a
+                href="#"
+                class="block px-8 py-4 font-serif text-[13px] tracking-widest uppercase text-[#002912] hover:bg-[#f3ead9] transition-colors"
+                >HAIR LOSS</a
+              >
+              <a
+                href="#"
+                class="block px-8 py-4 font-serif text-[13px] tracking-widest uppercase text-[#002912] hover:bg-[#f3ead9] transition-colors"
+                >FILLER</a
+              >
+              <a
+                href="#"
+                class="block px-8 py-4 font-serif text-[13px] tracking-widest uppercase text-[#002912] hover:bg-[#f3ead9] transition-colors"
+                >BTA</a
+              >
             </div>
           </div>
-          <div class="flex flex-col sm:flex-row gap-4">
-            <button class="bg-[#874726] text-white px-8 py-4 text-sm font-semibold rounded hover:bg-opacity-90 transition-opacity uppercase tracking-widest whitespace-nowrap">Book an appointment</button>
-            <button class="border border-[#665d4f] text-[#665d4f] px-8 py-4 text-sm font-semibold rounded hover:bg-[#eee1ce] transition-colors uppercase tracking-widest whitespace-nowrap text-center">Contact Us</button>
-          </div>
+
+          <a
+            class="font-serif text-[16px] font-bold tracking-widest uppercase text-stone-600 hover:text-primary active:opacity-70 transition-all duration-500 ease-out"
+            href="#"
+            >Contact Us</a
+          >
+          <a
+            class="bg-[#9e765f] text-white px-6 py-2.5 text-[14px] font-bold rounded hover:bg-opacity-90 active:opacity-80 transition-all duration-500 ease-out uppercase tracking-wider whitespace-nowrap"
+            href="#"
+            >Make an Appointment</a
+          >
         </div>
-        <div class="md:col-span-6 relative h-[500px] md:h-full md:min-h-screen -mx-6 lg:mx-0 order-1 md:order-2">
-          <img alt="Dr. Oh Soon Keon" class="absolute inset-0 w-full h-full object-cover object-top md:object-center md:rounded-none" src="src/images/Dr-OH.png"/>
+
+        <button id="mobile-menu-btn" class="lg:hidden text-primary p-2">
+          <span class="material-icons">menu</span>
+        </button>
+      </div>
+
+      <div
+        id="mobile-nav"
+        class="hidden lg:hidden bg-[#fcfaed] border-b border-[#e5e3d6] absolute w-full z-40"
+      >
+        <div class="flex flex-col px-6 py-4 space-y-4">
+          <a
+            class="font-serif text-[16px] font-bold uppercase text-stone-600 pl-2"
+            href="index.html"
+            >Home</a
+          >
+          <a
+            class="font-serif text-[16px] font-bold uppercase text-stone-600 pl-2"
+            href="#"
+            >About Clinic</a
+          >
+          <a
+            class="font-serif text-[16px] font-bold uppercase text-primary border-l-2 border-primary pl-2"
+            href="dr-oh.html"
+            >Dr Oh</a
+          >
+          <div>
+            <button
+              id="mobile-treatment-btn"
+              class="font-serif text-[16px] font-bold uppercase text-stone-600 pl-2 w-full text-left flex justify-between items-center transition-colors"
+            >
+              Treatment
+              <span
+                class="material-icons text-lg transition-transform duration-200"
+                id="mobile-treatment-icon"
+                >expand_more</span
+              >
+            </button>
+            <div
+              id="mobile-treatment-menu"
+              class="hidden flex-col pl-6 mt-3 space-y-3 border-l border-[#e5e3d6] ml-2"
+            >
+              <a
+                href="#"
+                class="font-sans text-[15px] text-stone-500 hover:text-primary"
+                >Medical Facial</a
+              >
+              <a
+                href="#"
+                class="font-sans text-[15px] text-stone-500 hover:text-primary"
+                >Pigmentation / Melasma</a
+              >
+              <a
+                href="#"
+                class="font-sans text-[15px] text-stone-500 hover:text-primary"
+                >Collagen Stimulator</a
+              >
+              <a
+                href="#"
+                class="font-sans text-[15px] text-stone-500 hover:text-primary"
+                >Acne / Scars</a
+              >
+              <a
+                href="#"
+                class="font-sans text-[15px] text-stone-500 hover:text-primary"
+                >Face Lifting</a
+              >
+              <a
+                href="#"
+                class="font-sans text-sm text-stone-500 hover:text-primary"
+                >Slimming</a
+              >
+              <a
+                href="#"
+                class="font-sans text-sm text-stone-500 hover:text-primary"
+                >Hair Loss</a
+              >
+              <a
+                href="#"
+                class="font-sans text-sm text-stone-500 hover:text-primary"
+                >Filler</a
+              >
+              <a
+                href="#"
+                class="font-sans text-sm text-stone-500 hover:text-primary"
+                >BTA</a
+              >
+            </div>
+          </div>
+          <a class="font-serif text-sm uppercase text-stone-400 pl-2" href="#"
+            >Contact Us</a
+          >
+          <a
+            class="bg-[#9e765f] text-white px-6 py-3 text-sm font-semibold rounded-md text-center uppercase mt-2 w-full"
+            href="#"
+            >Make an Appointment</a
+          >
         </div>
       </div>
-    </section>
+    </nav>
 
-    <section class="py-24 bg-white fade-up">
+    <main class="pt-20">
+      <section
+        class="relative min-h-[80vh] flex items-center pt-20 overflow-hidden bg-[#f6f4e7] fade-up"
+      >
+        <div
+          class="max-w-[1440px] mx-auto px-6 lg:px-16 grid grid-cols-1 md:grid-cols-12 gap-12 items-center w-full"
+        >
+          <div class="md:col-span-6 z-10 py-16 order-2 md:order-1">
+            <span
+              class="font-sans text-xs md:text-sm font-semibold text-[#665d4f] uppercase tracking-[0.2em] mb-6 block"
+              >The Face of OH CLINIC</span
+            >
+            <h1
+              class="font-serif text-4xl md:text-5xl text-primary mb-6 md:mb-8 leading-[1.1]"
+            >
+              Dr. Oh Soon Keon
+            </h1>
+            <p class="font-serif text-xl md:text-2xl text-[#665d4f] mb-8">
+              Aesthetic Visionary and Educator
+            </p>
+            <div class="space-y-6 mb-10 max-w-lg">
+              <div class="flex items-start gap-4">
+                <span class="material-icons text-[#9e765f] mt-1 shrink-0"
+                  >verified</span
+                >
+                <p class="text-[#4e4638] font-sans text-[15px] leading-relaxed">
+                  <strong>Established Medical Background:</strong> Graduated in
+                  2014 with MBBS from CUCMS. Earned certifications from AAAM in
+                  2021 and obtained the Letter of Credentialing and Privileging
+                  (LCP) in 2023.
+                </p>
+              </div>
+              <div class="flex items-start gap-4">
+                <span class="material-icons text-[#9e765f] mt-1 shrink-0"
+                  >brush</span
+                >
+                <p class="text-[#4e4638] font-sans text-[15px] leading-relaxed">
+                  <strong>Visionary Aesthetic Physician:</strong> Celebrated for
+                  his mastery in advanced injectable techniques, bringing a
+                  blend of artistry and precision to each patient’s unique
+                  beauty journey.
+                </p>
+              </div>
+              <div class="flex items-start gap-4">
+                <span class="material-icons text-[#9e765f] mt-1 shrink-0"
+                  >school</span
+                >
+                <p class="text-[#4e4638] font-sans text-[15px] leading-relaxed">
+                  <strong>Certified Trainer & Expert:</strong> A Trainer for
+                  Teoxane certified by Parvus, sharing his expertise with fellow
+                  practitioners and attending renowned conferences worldwide.
+                </p>
+              </div>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-4">
+              <button
+                class="bg-[#874726] text-white px-8 py-4 text-sm font-semibold rounded hover:bg-opacity-90 transition-opacity uppercase tracking-widest whitespace-nowrap"
+              >
+                Book an appointment
+              </button>
+              <button
+                class="border border-[#665d4f] text-[#665d4f] px-8 py-4 text-sm font-semibold rounded hover:bg-[#eee1ce] transition-colors uppercase tracking-widest whitespace-nowrap text-center"
+              >
+                Contact Us
+              </button>
+            </div>
+          </div>
+          <div
+            class="md:col-span-6 relative h-[500px] md:h-full md:min-h-screen -mx-6 lg:mx-0 order-1 md:order-2"
+          >
+            <img
+              alt="Dr. Oh Soon Keon"
+              class="absolute inset-0 w-full h-full object-cover object-top md:object-center md:rounded-none"
+              src="src/images/Dr-OH.png"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section class="py-24 bg-white fade-up">
+        <div class="max-w-[1440px] mx-auto px-6 lg:px-16">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-16 lg:gap-24">
+            <div class="md:col-span-7 space-y-8">
+              <h2
+                class="font-serif text-3xl md:text-4xl text-primary border-b border-[#e5e3d6] pb-6"
+              >
+                Dr. Oh's Story
+              </h2>
+              <div
+                class="space-y-6 text-[#4e4638] font-sans text-[15px] leading-relaxed"
+              >
+                <p>
+                  Dedicated to the art of subtle enhancement and the science of
+                  medical excellence, Dr. Oh leads OH CLINIC with a commitment
+                  to natural-looking results.
+                </p>
+                <p>
+                  His journey in aesthetic medicine is defined by a rigorous
+                  pursuit of technical mastery balanced with an artist's eye.
+                  With years of experience in surgical precision, Dr. Oh
+                  transition into aesthetics was driven by a desire to provide
+                  patients with enhancements that honor their unique features
+                  rather than altering them beyond recognition.
+                </p>
+                <p>
+                  As a globally recognized educator, Dr. Oh has spent years
+                  training fellow medical professionals in the latest injection
+                  techniques, ensuring that the standard of care in the industry
+                  continues to rise. His "Philosophy of Care" is rooted in
+                  transparency, precision, and patient comfort, making every
+                  consultation a collaborative dialogue.
+                </p>
+              </div>
+            </div>
+            <div class="md:col-span-5">
+              <h2
+                class="font-serif text-3xl md:text-4xl text-primary border-b border-[#e5e3d6] pb-6 mb-8"
+              >
+                Qualifications
+              </h2>
+              <div class="space-y-10">
+                <div>
+                  <h4
+                    class="font-sans text-[13px] font-bold text-primary uppercase tracking-[0.2em] mb-4"
+                  >
+                    Medical Degrees
+                  </h4>
+                  <ul
+                    class="space-y-3 font-sans text-sm text-[#4e4638] border-l-2 border-[#9e765f]/30 pl-6 leading-relaxed"
+                  >
+                    <li>MBBS — Bachelor of Medicine, Bachelor of Surgery</li>
+                    <li>AAAM — American Academy of Aesthetic Medicine</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4
+                    class="font-sans text-[13px] font-bold text-primary uppercase tracking-[0.2em] mb-4"
+                  >
+                    Licensing
+                  </h4>
+                  <ul
+                    class="space-y-3 font-sans text-sm text-[#4e4638] border-l-2 border-[#9e765f]/30 pl-6 leading-relaxed"
+                  >
+                    <li>
+                      LCP 2023 — Letter of Credentialing and Privileging
+                      (Ministry of Health Malaysia)
+                    </li>
+                  </ul>
+                </div>
+                <div>
+                  <h4
+                    class="font-sans text-[13px] font-bold text-primary uppercase tracking-[0.2em] mb-4"
+                  >
+                    Teaching &amp; Recognition
+                  </h4>
+                  <ul
+                    class="space-y-3 font-sans text-sm text-[#4e4638] border-l-2 border-[#9e765f]/30 pl-6 leading-relaxed"
+                  >
+                    <li>Teoxane Regional Trainer — Advanced Injectables</li>
+                    <li>Key Opinion Leader for Advanced Facial Contouring</li>
+                    <li>Global Educator for Medical Aesthetic Practitioners</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-[#fdf9f1] pt-20 pb-12 border-t border-[#e5e3d6]">
       <div class="max-w-[1440px] mx-auto px-6 lg:px-16">
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-16 lg:gap-24">
-          <div class="md:col-span-7 space-y-8">
-            <h2 class="font-serif text-3xl md:text-4xl text-primary border-b border-[#e5e3d6] pb-6">Dr. Oh's Story</h2>
-            <div class="space-y-6 text-[#4e4638] font-sans text-[15px] leading-relaxed">
-              <p>Dedicated to the art of subtle enhancement and the science of medical excellence, Dr. Oh leads OH CLINIC with a commitment to natural-looking results.</p>
-              <p>His journey in aesthetic medicine is defined by a rigorous pursuit of technical mastery balanced with an artist's eye. With years of experience in surgical precision, Dr. Oh transition into aesthetics was driven by a desire to provide patients with enhancements that honor their unique features rather than altering them beyond recognition.</p>
-              <p>As a globally recognized educator, Dr. Oh has spent years training fellow medical professionals in the latest injection techniques, ensuring that the standard of care in the industry continues to rise. His "Philosophy of Care" is rooted in transparency, precision, and patient comfort, making every consultation a collaborative dialogue.</p>
-            </div>
-          </div>
-          <div class="md:col-span-5">
-            <h2 class="font-serif text-3xl md:text-4xl text-primary border-b border-[#e5e3d6] pb-6 mb-8">Qualifications</h2>
-            <div class="space-y-10">
-              <div>
-                <h4 class="font-sans text-[13px] font-bold text-primary uppercase tracking-[0.2em] mb-4">Medical Degrees</h4>
-                <ul class="space-y-3 font-sans text-sm text-[#4e4638] border-l-2 border-[#9e765f]/30 pl-6 leading-relaxed">
-                  <li>MBBS — Bachelor of Medicine, Bachelor of Surgery</li>
-                  <li>AAAM — American Academy of Aesthetic Medicine</li>
-                </ul>
-              </div>
-              <div>
-                <h4 class="font-sans text-[13px] font-bold text-primary uppercase tracking-[0.2em] mb-4">Licensing</h4>
-                <ul class="space-y-3 font-sans text-sm text-[#4e4638] border-l-2 border-[#9e765f]/30 pl-6 leading-relaxed">
-                  <li>LCP 2023 — Letter of Credentialing and Privileging (Ministry of Health Malaysia)</li>
-                </ul>
-              </div>
-              <div>
-                <h4 class="font-sans text-[13px] font-bold text-primary uppercase tracking-[0.2em] mb-4">Teaching &amp; Recognition</h4>
-                <ul class="space-y-3 font-sans text-sm text-[#4e4638] border-l-2 border-[#9e765f]/30 pl-6 leading-relaxed">
-                  <li>Teoxane Regional Trainer — Advanced Injectables</li>
-                  <li>Key Opinion Leader for Advanced Facial Contouring</li>
-                  <li>Global Educator for Medical Aesthetic Practitioners</li>
-                </ul>
+        <div
+          class="grid grid-cols-2 md:flex md:flex-row md:justify-between gap-y-10 gap-x-4 md:gap-12 lg:gap-24 mb-16"
+        >
+          <!-- Group 1: Logo & Address -->
+          <div class="contents md:block md:space-y-8 flex-1">
+            <!-- Logo -->
+            <div class="col-span-2 order-1 flex justify-start md:block">
+              <div class="inline-block text-left">
+                <h4
+                  class="text-[32px] md:text-[54px] leading-none font-serif text-[#9e765f] tracking-wide mb-1"
+                >
+                  OH
+                </h4>
+                <h4
+                  class="text-[18px] md:text-[32px] leading-none font-serif text-[#9e765f] tracking-[0.2em] mb-2 uppercase"
+                >
+                  Clinic
+                </h4>
+                <p
+                  class="text-[5px] md:text-[8px] uppercase tracking-[0.3em] text-[#9e765f] whitespace-nowrap"
+                >
+                  WHERE BEAUTY MEETS SERENITY
+                </p>
               </div>
             </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="bg-[#fdf9f1] pt-20 pb-12 border-t border-[#e5e3d6]">
-    <div class="max-w-[1440px] mx-auto px-6 lg:px-16">
-      <div class="grid grid-cols-2 md:flex md:flex-row md:justify-between gap-y-10 gap-x-4 md:gap-12 lg:gap-24 mb-16">
-        
-        <!-- Group 1: Logo & Address -->
-        <div class="contents md:block md:space-y-8 flex-1">
-          <!-- Logo -->
-          <div class="col-span-2 order-1 flex justify-start md:block">
-            <div class="inline-block text-left">
-              <h4 class="text-[32px] md:text-[54px] leading-none font-serif text-[#9e765f] tracking-wide mb-1">OH</h4>
-              <h4 class="text-[18px] md:text-[32px] leading-none font-serif text-[#9e765f] tracking-[0.2em] mb-2 uppercase">Clinic</h4>
-              <p class="text-[5px] md:text-[8px] uppercase tracking-[0.3em] text-[#9e765f] whitespace-nowrap">WHERE BEAUTY MEETS SERENITY</p>
-            </div>
-          </div>
-          <!-- Address -->
-          <div class="col-span-2 order-2 md:block text-left mt-2 md:mt-0">
-            <div class="space-y-4 md:space-y-4 text-[13px] md:text-[15px] text-[#4e4638] leading-relaxed font-sans md:max-w-sm">
-              <div class="flex items-start justify-start gap-2 md:gap-4">
-                <span class="material-icons text-[18px] md:text-xl mt-0.5 text-[#9e765f]">location_on</span>
-                <span>A7-G, Block A, Jalan Selaman 1/1, Dataran Palma, 68000 Ampang, Selangor</span>
-              </div>
-              <div class="flex flex-row space-x-4 md:space-x-0 md:flex-col justify-between md:justify-start gap-y-4 mt-4 md:mt-0">
-                <div class="flex items-center gap-2 md:gap-4 shrink-0">
-                  <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/WhatsApp_icon.png" class="w-4 h-4 md:w-5 md:h-5 opacity-70 grayscale sepia hue-rotate-15 contrast-200" alt="WA">
-                  <span class="whitespace-nowrap">017-996 6458</span>
+            <!-- Address -->
+            <div class="col-span-2 order-2 md:block text-left mt-2 md:mt-0">
+              <div
+                class="space-y-4 md:space-y-4 text-[13px] md:text-[15px] text-[#4e4638] leading-relaxed font-sans md:max-w-sm"
+              >
+                <div class="flex items-start justify-start gap-2 md:gap-4">
+                  <span
+                    class="material-icons text-[18px] md:text-xl mt-0.5 text-[#9e765f]"
+                    >location_on</span
+                  >
+                  <span
+                    >A7-G, Block A, Jalan Selaman 1/1, Dataran Palma, 68000
+                    Ampang, Selangor</span
+                  >
                 </div>
-                <div class="flex items-center justify-end md:justify-start gap-2 md:gap-4 min-w-0">
-                  <span class="material-icons text-[18px] md:text-xl text-[#9e765f]">mail_outline</span>
-                  <span class="truncate">ohclinicampang@gmail.com</span>
+                <div
+                  class="flex flex-row space-x-4 md:space-x-0 md:flex-col justify-between md:justify-start gap-y-4 mt-4 md:mt-0"
+                >
+                  <div class="flex items-center gap-2 md:gap-4 shrink-0">
+                    <img
+                      src="https://upload.wikimedia.org/wikipedia/commons/5/5e/WhatsApp_icon.png"
+                      class="w-4 h-4 md:w-5 md:h-5 opacity-70 grayscale sepia hue-rotate-15 contrast-200"
+                      alt="WA"
+                    />
+                    <span class="whitespace-nowrap">017-996 6458</span>
+                  </div>
+                  <div
+                    class="flex items-center justify-end md:justify-start gap-2 md:gap-4 min-w-0"
+                  >
+                    <span
+                      class="material-icons text-[18px] md:text-xl text-[#9e765f]"
+                      >mail_outline</span
+                    >
+                    <span class="truncate">ohclinicampang@gmail.com</span>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-      
-        <!-- Group 2: Navigation & Follow Us -->
-        <div class="contents md:block md:space-y-12 flex-1">
-          <!-- Navigation -->
-          <div class="col-span-2 order-3 md:order-none">
-            <h5 class="font-serif text-[15px] md:text-[17px] tracking-wider text-[#9e765f] mb-4 md:mb-6 uppercase text-left">Navigation</h5>
-            <ul class="grid grid-cols-2 md:grid-cols-1 gap-y-3 gap-x-2 text-[14px] md:text-[15px] text-[#4e4638] font-sans">
-              <li><a href="index.html" class="flex items-center gap-1 md:gap-2 hover:text-[#9e765f] transition-colors"><span class="material-icons text-[16px] text-[#9e765f]">chevron_right</span> Home</a></li>
-              <li><a href="#" class="flex items-center gap-1 md:gap-2 hover:text-[#9e765f] transition-colors"><span class="material-icons text-[16px] text-[#9e765f]">chevron_right</span> About Us</a></li>
-              <li><a href="#" class="flex items-center gap-1 md:gap-2 hover:text-[#9e765f] transition-colors"><span class="material-icons text-[16px] text-[#9e765f]">chevron_right</span> Treatment</a></li>
-              <li><a href="#" class="flex items-center gap-1 md:gap-2 hover:text-[#9e765f] transition-colors"><span class="material-icons text-[16px] text-[#9e765f]">chevron_right</span> Contact Us</a></li>
-              <li><a href="#" class="flex items-center gap-1 md:gap-2 hover:text-[#9e765f] transition-colors"><span class="material-icons text-[16px] text-[#9e765f]">chevron_right</span> Privacy Policy</a></li>
-            </ul>
+
+          <!-- Group 2: Navigation & Follow Us -->
+          <div class="contents md:block md:space-y-12 flex-1">
+            <!-- Navigation -->
+            <div class="col-span-2 order-3 md:order-none">
+              <h5
+                class="font-serif text-[15px] md:text-[17px] tracking-wider text-[#9e765f] mb-4 md:mb-6 uppercase text-left"
+              >
+                Navigation
+              </h5>
+              <ul
+                class="grid grid-cols-2 md:grid-cols-1 gap-y-3 gap-x-2 text-[14px] md:text-[15px] text-[#4e4638] font-sans"
+              >
+                <li>
+                  <a
+                    href="index.html"
+                    class="flex items-center gap-1 md:gap-2 hover:text-[#9e765f] transition-colors"
+                    ><span class="material-icons text-[16px] text-[#9e765f]"
+                      >chevron_right</span
+                    >
+                    Home</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="flex items-center gap-1 md:gap-2 hover:text-[#9e765f] transition-colors"
+                    ><span class="material-icons text-[16px] text-[#9e765f]"
+                      >chevron_right</span
+                    >
+                    About Us</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="treatments.html"
+                    class="flex items-center gap-1 md:gap-2 hover:text-[#9e765f] transition-colors"
+                    ><span class="material-icons text-[16px] text-[#9e765f]"
+                      >chevron_right</span
+                    >
+                    Treatment</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="flex items-center gap-1 md:gap-2 hover:text-[#9e765f] transition-colors"
+                    ><span class="material-icons text-[16px] text-[#9e765f]"
+                      >chevron_right</span
+                    >
+                    Contact Us</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="flex items-center gap-1 md:gap-2 hover:text-[#9e765f] transition-colors"
+                    ><span class="material-icons text-[16px] text-[#9e765f]"
+                      >chevron_right</span
+                    >
+                    Privacy Policy</a
+                  >
+                </li>
+              </ul>
+            </div>
+            <!-- Follow Us -->
+            <div class="col-span-2 order-5 md:order-none text-left">
+              <h5
+                class="font-serif text-[15px] md:text-[17px] tracking-wider text-[#9e765f] mb-4 md:mb-6 uppercase"
+              >
+                Follow Us
+              </h5>
+              <div class="flex gap-4">
+                <a
+                  href="#"
+                  class="w-10 h-10 rounded-full bg-[#8a5a44] text-white flex items-center justify-center hover:bg-[#6c4331] transition-colors shadow-sm"
+                >
+                  <span class="material-icons text-[20px]">facebook</span>
+                </a>
+                <a
+                  href="#"
+                  class="w-10 h-10 rounded-full bg-[#8a5a44] text-white flex items-center justify-center hover:bg-[#6c4331] transition-colors shadow-sm"
+                >
+                  <span class="material-icons text-[20px]">camera_alt</span>
+                </a>
+                <a
+                  href="#"
+                  class="w-10 h-10 rounded-full bg-[#8a5a44] text-white flex items-center justify-center hover:bg-[#6c4331] transition-colors shadow-sm"
+                >
+                  <span class="material-icons text-[20px]">music_note</span>
+                </a>
+              </div>
+            </div>
           </div>
-          <!-- Follow Us -->
-          <div class="col-span-2 order-5 md:order-none text-left">
-            <h5 class="font-serif text-[15px] md:text-[17px] tracking-wider text-[#9e765f] mb-4 md:mb-6 uppercase">Follow Us</h5>
-            <div class="flex gap-4">
-              <a href="#" class="w-10 h-10 rounded-full bg-[#8a5a44] text-white flex items-center justify-center hover:bg-[#6c4331] transition-colors shadow-sm">
-                <span class="material-icons text-[20px]">facebook</span>
-              </a>
-              <a href="#" class="w-10 h-10 rounded-full bg-[#8a5a44] text-white flex items-center justify-center hover:bg-[#6c4331] transition-colors shadow-sm">
-                <span class="material-icons text-[20px]">camera_alt</span>
-              </a>
-              <a href="#" class="w-10 h-10 rounded-full bg-[#8a5a44] text-white flex items-center justify-center hover:bg-[#6c4331] transition-colors shadow-sm">
-                <span class="material-icons text-[20px]">music_note</span>
-              </a>
+
+          <!-- Group 3: Treatment -->
+          <div class="contents md:block flex-1">
+            <div class="col-span-2 order-4 md:order-none">
+              <h5
+                class="font-serif text-[15px] md:text-[17px] tracking-wider text-[#9e765f] mb-4 md:mb-6 uppercase text-left"
+              >
+                Our Treatment
+              </h5>
+              <ul
+                class="grid grid-cols-2 md:grid-cols-1 gap-y-3 gap-x-2 text-[14px] md:text-[15px] text-[#4e4638] font-sans"
+              >
+                <li>
+                  <a
+                    href="#"
+                    class="flex items-center gap-1 md:gap-2 hover:text-[#9e765f] transition-colors"
+                    ><span class="material-icons text-[16px] text-[#9e765f]"
+                      >chevron_right</span
+                    >
+                    Medical Facial</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="flex items-center gap-1 md:gap-2 hover:text-[#9e765f] transition-colors"
+                    ><span class="material-icons text-[16px] text-[#9e765f]"
+                      >chevron_right</span
+                    >
+                    Pigmentation
+                    <span class="hidden md:inline">/ Melasma</span></a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="flex items-center gap-1 md:gap-2 hover:text-[#9e765f] transition-colors"
+                    ><span class="material-icons text-[16px] text-[#9e765f]"
+                      >chevron_right</span
+                    >
+                    Collagen Stimulator</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="flex items-center gap-1 md:gap-2 hover:text-[#9e765f] transition-colors"
+                    ><span class="material-icons text-[16px] text-[#9e765f]"
+                      >chevron_right</span
+                    >
+                    Acne / Scars</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="flex items-center gap-1 md:gap-2 hover:text-[#9e765f] transition-colors"
+                    ><span class="material-icons text-[16px] text-[#9e765f]"
+                      >chevron_right</span
+                    >
+                    Face Lifting</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="flex items-center gap-1 md:gap-2 hover:text-[#9e765f] transition-colors"
+                    ><span class="material-icons text-[16px] text-[#9e765f]"
+                      >chevron_right</span
+                    >
+                    Slimming</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="flex items-center gap-1 md:gap-2 hover:text-[#9e765f] transition-colors"
+                    ><span class="material-icons text-[16px] text-[#9e765f]"
+                      >chevron_right</span
+                    >
+                    Hair Loss</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="flex items-center gap-1 md:gap-2 hover:text-[#9e765f] transition-colors"
+                    ><span class="material-icons text-[16px] text-[#9e765f]"
+                      >chevron_right</span
+                    >
+                    Filler</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="flex items-center gap-1 md:gap-2 hover:text-[#9e765f] transition-colors"
+                    ><span class="material-icons text-[16px] text-[#9e765f]"
+                      >chevron_right</span
+                    >
+                    BTA</a
+                  >
+                </li>
+              </ul>
             </div>
           </div>
         </div>
-      
-        <!-- Group 3: Treatment -->
-        <div class="contents md:block flex-1">
-          <div class="col-span-2 order-4 md:order-none">
-            <h5 class="font-serif text-[15px] md:text-[17px] tracking-wider text-[#9e765f] mb-4 md:mb-6 uppercase text-left">Our Treatment</h5>
-            <ul class="grid grid-cols-2 md:grid-cols-1 gap-y-3 gap-x-2 text-[14px] md:text-[15px] text-[#4e4638] font-sans">
-              <li><a href="#" class="flex items-center gap-1 md:gap-2 hover:text-[#9e765f] transition-colors"><span class="material-icons text-[16px] text-[#9e765f]">chevron_right</span> Medical Facial</a></li>
-              <li><a href="#" class="flex items-center gap-1 md:gap-2 hover:text-[#9e765f] transition-colors"><span class="material-icons text-[16px] text-[#9e765f]">chevron_right</span> Pigmentation <span class="hidden md:inline">/ Melasma</span></a></li>
-              <li><a href="#" class="flex items-center gap-1 md:gap-2 hover:text-[#9e765f] transition-colors"><span class="material-icons text-[16px] text-[#9e765f]">chevron_right</span> Collagen Stimulator</a></li>
-              <li><a href="#" class="flex items-center gap-1 md:gap-2 hover:text-[#9e765f] transition-colors"><span class="material-icons text-[16px] text-[#9e765f]">chevron_right</span> Acne / Scars</a></li>
-              <li><a href="#" class="flex items-center gap-1 md:gap-2 hover:text-[#9e765f] transition-colors"><span class="material-icons text-[16px] text-[#9e765f]">chevron_right</span> Face Lifting</a></li>
-              <li><a href="#" class="flex items-center gap-1 md:gap-2 hover:text-[#9e765f] transition-colors"><span class="material-icons text-[16px] text-[#9e765f]">chevron_right</span> Slimming</a></li>
-              <li><a href="#" class="flex items-center gap-1 md:gap-2 hover:text-[#9e765f] transition-colors"><span class="material-icons text-[16px] text-[#9e765f]">chevron_right</span> Hair Loss</a></li>
-              <li><a href="#" class="flex items-center gap-1 md:gap-2 hover:text-[#9e765f] transition-colors"><span class="material-icons text-[16px] text-[#9e765f]">chevron_right</span> Filler</a></li>
-              <li><a href="#" class="flex items-center gap-1 md:gap-2 hover:text-[#9e765f] transition-colors"><span class="material-icons text-[16px] text-[#9e765f]">chevron_right</span> BTA</a></li>
-            </ul>
-          </div>
+
+        <div
+          class="border-t border-[#d1c5b3] pt-6 flex items-center justify-center text-[13px] tracking-wide text-[#6c6355] font-sans"
+        >
+          <p>
+            Copyright © 2025 Oh Healthcare Sdn. Bhd. [202401024966] – All Rights
+            Reserved
+          </p>
         </div>
       </div>
+    </footer>
 
-      <div class="border-t border-[#d1c5b3] pt-6 flex items-center justify-center text-[13px] tracking-wide text-[#6c6355] font-sans">
-        <p>Copyright © 2025 Oh Healthcare Sdn. Bhd. [202401024966] – All Rights Reserved</p>
-      </div>
-    </div>
-  </footer>
-
-  <a href="#" class="fixed bottom-6 right-6 bg-white shadow-[0_8px_30px_rgb(0,0,0,0.08)] rounded-full px-5 py-3 flex items-center gap-2 hover:bg-gray-50 transition-colors z-50 border border-gray-100">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/WhatsApp_icon.png" class="w-6 h-6" alt="WA">
-    <span class="text-[15px] font-medium text-[#4e4638] tracking-wide">How can I help you?</span>
-  </a>
-
-</body>
+    <a
+      href="#"
+      class="fixed bottom-6 right-6 bg-white shadow-[0_8px_30px_rgb(0,0,0,0.08)] rounded-full px-5 py-3 flex items-center gap-2 hover:bg-gray-50 transition-colors z-50 border border-gray-100"
+    >
+      <img
+        src="https://upload.wikimedia.org/wikipedia/commons/5/5e/WhatsApp_icon.png"
+        class="w-6 h-6"
+        alt="WA"
+      />
+      <span class="text-[15px] font-medium text-[#4e4638] tracking-wide"
+        >How can I help you?</span
+      >
+    </a>
+  </body>
 </html>
